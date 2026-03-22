@@ -1,12 +1,13 @@
 plugins {
-	id 'org.springframework.boot' version '2.6.1'
-	id 'io.spring.dependency-management' version '1.0.11.RELEASE'
+	id 'org.springframework.boot' version '4.0.4'
+	id 'io.spring.dependency-management' version '1.1.7'
 	id 'java'
+	id 'org.sonarqube' version '4.4.1.3373'
 }
 
 group = 'fr.christophetd.log4shell'
 version = '0.0.1-SNAPSHOT'
-sourceCompatibility = '1.8'
+sourceCompatibility = '17'
 
 repositories {
 	mavenCentral()
@@ -16,10 +17,17 @@ dependencies {
 	implementation('org.springframework.boot:spring-boot-starter-web') {
 		exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
 	}
-	implementation 'org.springframework.boot:spring-boot-starter-log4j2:2.6.1'
+	implementation 'org.springframework.boot:spring-boot-starter-log4j2'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
 
 test {
 	useJUnitPlatform()
+}
+
+sonar {
+	properties {
+		property 'sonar.projectKey', 'secure-coding'
+		property 'sonar.host.url', 'http://localhost:9000'
+	}
 }

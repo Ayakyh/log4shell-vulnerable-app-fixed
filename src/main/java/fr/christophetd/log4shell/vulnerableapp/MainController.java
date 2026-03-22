@@ -15,7 +15,8 @@ public class MainController {
 
     @GetMapping("/")
     public String index(@RequestHeader("X-Api-Version") String apiVersion) {
-        logger.info("Received a request for API version " + apiVersion);
+        logger.info("Received a request for API version {}", apiVersion);
+        //Fix 1 : On change cette ligne parce que la concaténation directe dans un appel de log est moins propre et moins maintenable que l’utilisation des placeholders du framework de logging. Avec logger.info("... {}", apiVersion), le code est plus lisible, plus standard, et conforme aux bonnes pratiques détectées par SonarQube.
         return "Hello, world!";
     }
 
